@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Results</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>📊 Resume Evaluation Dashboard</h2>
+
+{% for r in results %}
+<div class="card">
+
+<h3>📄 {{ r.filename }}</h3>
+
+<p>🎯 <b>Final Match Score:</b> {{ r.scores.final }}%</p>
+<div class="progress">
+  <div class="progress-bar" style="width: {{ r.scores.final }}%"></div>
+</div>
+
+<table>
+<tr><td>📄 TF-IDF Match</td><td>{{ r.scores.tfidf }}%</td></tr>
+<tr><td>🧠 Semantic Match</td><td>{{ r.scores.semantic }}%</td></tr>
+<tr><td>🛠 Skill Match</td><td>{{ r.scores.skill }}%</td></tr>
+</table>
+
+<p>🧰 Skills:</p>
+<ul>
+{% for s in r.skills %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<a href="/{{ r.pdf }}" download>
+<button>⬇ Download ATS PDF</button>
+</a>
+
+</div>
+{% endfor %}
+
+</body>
+</html>
